@@ -2,18 +2,37 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Form</title>
+    <title>Feedback Form</title>
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <main>
+    <section>
       <div class="container">
-        <h1 class="main-title">Form</h1>
+        <form class="feedback-form" autocomplete="off">
+          <label>
+            <span class="label-text">Email</span>
+            <input
+              type="email"
+              name="email"
+              autofocus
+              placeholder="Type your email"
+            />
+          </label>
+          <label>
+            <span class="label-text">Message</span>
+            <textarea
+              name="message"
+              rows="8"
+              placeholder="Type your message"
+            ></textarea>
+          </label>
+          <button type="submit">Submit</button>
+        </form>
+
         <a class="back-link" href="./index.html">Go back</a>
       </div>
-    </main>
+    </section>
 
     <script type="module" src="./js/2-form.js"></script>
   </body>

@@ -4,15 +4,230 @@
   | default @import url()
   |============================
 */
-/* Common styles */
 @import url('./reset.css');
 @import url('./base.css');
 @import url('./container.css');
 @import url('./animations.css');
-
-/* Sections style */
 @import url('./header.css');
 @import url('./vite-promo.css');
 @import url('./badges.css');
 @import url('./back-link.css');
 @import url('./footer.css');
+
+/**
+  |============================
+  | PROJECT STYLES
+  |============================
+*/
+
+/* #region Shared Variables */
+:root {
+  /* Colors from Figma */
+  --color-primary: #2e2f42;
+  /* Navy Blue */
+  --color-white: #ffffff;
+  --timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Form specific colors */
+  --color-btn-blue: #4E75FF;
+  --color-btn-hover: #3758cc;
+  --color-border: #808080;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* #endregion */
+
+/* #region Back Link (Centered Bottom) */
+.back-link {
+  display: block;
+  width: fit-content;
+  margin: 32px auto 0 auto;
+  /* Top: 32px, Center, Bottom: 0 */
+
+  padding: 8px 16px;
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: 500;
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  transition: background-color 250ms var(--timing-function), color 250ms var(--timing-function);
+}
+
+.back-link:hover,
+.back-link:focus {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* #endregion */
+
+/* #region Task 1: Gallery Styles */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  row-gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0 0;
+  justify-content: center;
+}
+
+.gallery-item {
+  width: 360px;
+  height: 200px;
+  box-shadow: 0px 1px 6px rgba(46, 47, 66, 0.08);
+  overflow: hidden;
+}
+
+.gallery-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms var(--timing-function);
+}
+
+.gallery-image:hover {
+  transform: scale(1.04);
+}
+
+/* #endregion */
+
+/* #region Task 2: Form Styles */
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  max-width: 408px;
+  padding: 24px;
+  background-color: var(--color-white);
+  border-radius: 8px;
+
+  /* Center horizontally + top margin */
+  margin: 24px auto 0 auto;
+}
+
+.feedback-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.label-text {
+  color: var(--color-primary);
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 8px 16px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  color: var(--color-primary);
+  background-color: transparent;
+  outline: transparent;
+
+  transition: border-color 250ms var(--timing-function);
+}
+
+.feedback-form input {
+  height: 40px;
+}
+
+.feedback-form textarea {
+  height: 80px;
+  resize: none;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+  border-color: var(--color-btn-blue);
+  outline: none;
+}
+
+/* Submit Button (Fixed Size 95x40) */
+.feedback-form button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 95px;
+  height: 40px;
+  margin-top: 8px;
+
+  background-color: var(--color-btn-blue);
+  border-radius: 8px;
+  border: none;
+
+  color: var(--color-white);
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+
+  cursor: pointer;
+  transition: background-color 250ms var(--timing-function);
+}
+
+.feedback-form button:hover,
+.feedback-form button:focus {
+  background-color: var(--color-btn-hover);
+}
+
+/* #endregion */
+
+/* #region SimpleLightbox Theme Overrides */
+/* Using 'body' prefix to increase specificity without !important */
+
+/* Overlay Background */
+body .sl-overlay {
+  background-color: #2E2F42;
+}
+
+/* Icons (Close & Arrows) */
+body .sl-wrapper .sl-close,
+body .sl-wrapper .sl-navigation button {
+  color: #FFFFFF;
+}
+
+/* Counter */
+body .sl-wrapper .sl-counter {
+  color: #FFFFFF;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Captions */
+body .sl-wrapper .sl-image .sl-caption {
+  background-color: rgba(46, 47, 66, 0.8);
+  color: #FFFFFF;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  padding: 8px;
+  bottom: 0;
+}
+
+/* #endregion */
